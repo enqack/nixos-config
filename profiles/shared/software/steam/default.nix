@@ -19,7 +19,14 @@
         ];
     };
     
-    programs.gamescope.enable = true;
+    programs.gamescope = {
+      enable = true;
+      capSysNice = false;
+      args = [
+        "--hdr-enabled"
+        "--hdr-itm-enable"
+      ];
+    };
     hardware.steam-hardware.enable = true;
     hardware.graphics.enable32Bit = true;
 
