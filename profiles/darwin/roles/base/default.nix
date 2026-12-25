@@ -3,7 +3,8 @@
 {
   imports = [
     #../../../../modules/linux/base/channel-init
-    ../../../../modules/darwin/base/nix
+    ../../../../modules/shared/base/nix
+    ../../../../modules/shared/base/nix-determinate
     #../../../../modules/linux/base/users
     ../../../../modules/darwin/services/nix-index
     #../../../../modules/linux/services/ssh
@@ -19,7 +20,8 @@
 
   # Enable configruation modules
   #modules.base.channel-init.enable = true;
-  modules.base.nix.enable = true;
+  modules.base.nix.enable = false;
+  modules.base.nix-determinate.enable = true;
   #modules.base.users.enable = true;
   modules.services.nix-index.enable = true;
   #modules.services.ssh.enable = true;

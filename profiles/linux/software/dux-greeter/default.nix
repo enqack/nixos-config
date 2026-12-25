@@ -1,14 +1,24 @@
-{ pkgs, ... }:
+{ config, lib,  ... }:
 
 {
+  imports = [
+    ../../../../modules/linux/base/users
+  ];
+
+  # modules.base.users.userOverrides.sysop.extraGroups = [ "greeter" ];
+  
+  modules.base.users.userOverrides.sysop.extraGroups = [ "dms-greeter" ];
+
   programs.niri = {
     enable = true;
     useNautilus = false;
   };
-  
-  services.displayManager.dms-greeter = {
-    enable = true;
 
+  services.displayManager.dux-greeter = {
+    enable = true;
+    
+    configHome = "/home/syosp";
+    
     compositor = {
       name = "niri";
       customConfig = ''
@@ -24,8 +34,8 @@
           mode "1440x3440@99.998"
           position x=0 y=0
         }
-        output "DP-2" {
-          mode "1440x3340@120.0"
+        output "eDP-1" {
+          mode "2400x38400@120.0"
           position x=0 y=1440
           focus-at-startup
         }
@@ -38,9 +48,5 @@
         }
       '';
     };
-    configFiles = [
-      "/home/sysop/.config/DankMaterialShell/settings.json"
-      "/home/sysop/.local/state/DankMaterialShell/session.json"
-    ];
-  };
+  };  
 }

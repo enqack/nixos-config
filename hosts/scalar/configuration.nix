@@ -8,7 +8,9 @@
     ../../profiles/linux/roles/laptop
 
     ../../profiles/shared/software/python
-    ../../profiles/linux/software/dms-greeter
+    ../../profiles/shared/software/steam
+    
+    ../../profiles/linux/software/dux-greeter
   ];
 
   config = {
@@ -16,6 +18,7 @@
       hostName = "scalar";
     };
 
+    modules.services.fprintd.enable = true;
     modules.services.nixos-updates.enable = lib.mkForce false;
     modules.system.boot.grubGfxMode = "2560x1440,1920x1080,auto";
 
@@ -25,14 +28,14 @@
     
     virtualisation.containers.enable = true;
 
-    services.xserver.videoDrivers = [ "intel" ];
+    services.xserver.videoDrivers = [ "amdgpu" ];
 
     # boot.initrd.systemd.emergencyAccess = true;
 
     environment.systemPackages = with pkgs; [
       eslint
       obs-studio
-      wineWowPackages.stable # support both 32-bit and 64-bit applications
+      wineWow64Packages.stable
     ];
   };
 }

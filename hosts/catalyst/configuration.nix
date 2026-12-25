@@ -17,7 +17,7 @@
 
     ../../profiles/shared/software/python
     ../../profiles/shared/software/steam
-    ../../profiles/linux/software/dms-greeter
+    ../../profiles/linux/software/dux-greeter
 
     ../../modules/linux/hardware/spacemouse
   ];
@@ -99,7 +99,7 @@
       package = config.boot.kernelPackages.nvidiaPackages.production;
     };
     services.xserver.displayManager.sessionPackages = [ pkgs.mangowc ];
-    services.displayManager.dms-greeter.compositor.name = "niri";
+    services.displayManager.defaultSession = "niri";
 
     services.udev.extraRules = ''
       ATTRS{idVendor}=="256f", ATTRS{idProduct}=="c638", ENV{LIBINPUT_IGNORE_DEVICE}="1"
@@ -124,7 +124,7 @@
       inputs.spnav-mouse.packages.${config.nixpkgs.system}.spnav-mouse
       eslint
       obs-studio
-      wineWowPackages.stable # support both 32-bit and 64-bit applications
+      wineWow64Packages.stable
     ];
   };
 }

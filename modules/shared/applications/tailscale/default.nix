@@ -4,7 +4,7 @@ with lib;
 
 let
   cfg = config.modules.applications.tailscale;
-  isDarwin = pkgs.stdenv.isDarwin;
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 in
 {
   options.modules.applications.tailscale = {

@@ -14,7 +14,7 @@
     
     # Import base modules needed for boot
     ../../modules/linux/system/boot
-    ../../modules/linux/base/nix # usually needed for nix command
+    ../../modules/shared/base/nix # usually needed for nix command
     ../../modules/linux/base/env # environment variables
   ];
 

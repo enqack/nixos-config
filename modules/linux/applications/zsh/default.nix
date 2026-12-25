@@ -51,11 +51,11 @@
 
       shellAliases = {
         # Handy ls aliases
-        ls = "eza --color=always --icons=always --git";
-        ll = "ls -lF --group";
+        ls = "eza --group-directories-first --time-style=long-iso --group --color=always --icons=always --git";
+        ll = "ls -lF";
         la = "ls -la";
-        lt = "ls -lt modified --sort modified --group";
-        l  = "ls -CF";
+        lt = "ls -lt modified --sort modified";
+        l  = "ls -1F";
 
         # enable zoxide
         cd = "z";

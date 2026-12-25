@@ -21,6 +21,7 @@ in
     gomatrix
     google-chrome
     kitty
+    libreoffice-qt6
     libsixel
     libxkbcommon
     mesa

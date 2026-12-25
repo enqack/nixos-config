@@ -2,15 +2,17 @@
   description = "NixOS and Nix-Darwin configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nix-darwin.url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
-    
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+    determinate.inputs.nixpkgs.follows = "nixpkgs";
+
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     disko.url = "github:nix-community/disko";
@@ -22,11 +24,17 @@
     distro-grub-themes.url = "github:AdisonCavani/distro-grub-themes";
     distro-grub-themes.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-search-tv.url = "github:3timeslazy/nix-search-tv?ref=v2.2.8";
+    nix-search-tv.url = "github:3timeslazy/nix-search-tv?ref=v2.2.10";
     nix-search-tv.inputs.nixpkgs.follows = "nixpkgs";
 
-    dms.url = "github:AvengeMedia/DankMaterialShell/stable";
-    dms.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    dux-shell.url = "github:duxlabs-dev/dux-shell/stable";
+    dux-shell.inputs.nixpkgs.follows = "nixpkgs";
+    
+    dux-greeter.url = "github:duxlabs-dev/dux-greeter";
+    dux-greeter.inputs.nixpkgs.follows = "nixpkgs";
+
+    nox.url = "github:madsbv/nix-options-search";
+    nox.inputs.nixpkgs.follows = "nixpkgs";
 
     spnav-mouse.url = "github:enqack/spnav-mouse";
     spnav-mouse.inputs.nixpkgs.follows = "nixpkgs";
@@ -38,12 +46,14 @@
       nixpkgs,
       nixpkgs-unstable,
       nix-darwin,
+      determinate,
       home-manager,
       disko,
       sops-nix,
       distro-grub-themes,
       nix-search-tv,
-      dms,
+      dux-shell,
+      dux-greeter,
       ...
     }:
     let
@@ -94,8 +104,8 @@
           name = "catalyst";
           system = "x86_64-linux";
           extraModules = [
-            dms.nixosModules.dankMaterialShell
-            dms.nixosModules.greeter
+            dux-shell.nixosModules.dank-material-shell
+            dux-greeter.nixosModules.default
           ];
           critical = true;
         }
@@ -103,8 +113,8 @@
           name = "tartarus";
           system = "x86_64-linux";
           extraModules = [
-            dms.nixosModules.dankMaterialShell
-            dms.nixosModules.greeter
+            dux-shell.nixosModules.dank-material-shell
+            dux-greeter.nixosModules.default
           ];
           critical = true;
         }
@@ -112,8 +122,8 @@
           name = "elysium";
           system = "x86_64-linux";
           extraModules = [
-            dms.nixosModules.dankMaterialShell
-            dms.nixosModules.greeter
+            dux-shell.nixosModules.dank-material-shell
+            dux-greeter.nixosModules.default
           ];
           critical = true;
         }
@@ -146,6 +156,7 @@
           modules = [
             disko.nixosModules.disko
             ./hosts/${host.name}/configuration.nix
+            determinate.nixosModules.default
             home-manager.nixosModules.home-manager
             sops-nix.nixosModules.sops
             distro-grub-themes.nixosModules.x86_64-linux.default
@@ -156,7 +167,7 @@
       mkDarwinHost =
         host:
         nix-darwin.lib.darwinSystem {
-          system = host.system;
+          system = host.system;          
 
           pkgs = import nixpkgs {
             system = host.system;
@@ -169,6 +180,7 @@
 
           modules = [
             ./hosts/${host.name}/configuration.nix
+            determinate.darwinModules.default
             home-manager.darwinModules.home-manager
             sops-nix.darwinModules.sops
           ]

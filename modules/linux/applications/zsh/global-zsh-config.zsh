@@ -278,6 +278,81 @@ _fzf_comprun() {
   esac
 }
 
+fcmd() {
+  local tmp_defs=$(mktemp)
+  local tmp_list=$(mktemp)
+
+  {
+    alias -L
+    functions
+  } > "$tmp_defs"
+
+  whence -wm '*' | sort -u > "$tmp_list"
+
+  local selected=$(
+    FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS
+      --layout=reverse
+      --delimiter=': '
+      --preview-window='right:60%:wrap'
+      --border-label=' All Commands '
+      --header='^G: all | ^F: functions | ^A: aliases | ^B: builtins | ^X: binaries'
+      --bind 'ctrl-g:reload(cat $tmp_list)+change-border-label( All Commands )'
+      --bind 'ctrl-f:reload(grep \": function\$\" $tmp_list)+change-border-label( Functions )'
+      --bind 'ctrl-a:reload(grep \": alias\$\" $tmp_list)+change-border-label( Aliases )'
+      --bind 'ctrl-b:reload(grep \": builtin\$\" $tmp_list)+change-border-label( Builtins )'
+      --bind 'ctrl-x:reload(grep \": command\$\" $tmp_list)+change-border-label( PATH Commands )'
+      --bind 'ctrl-/:toggle-preview'
+      --bind 'alt-j:preview-down,alt-k:preview-up'
+      --bind 'pgdn:preview-page-down,pgup:preview-page-up'
+      --bind 'ctrl-y:execute-silent(echo -n {1} | wl-copy 2>/dev/null || echo -n {1} | xclip -selection clipboard 2>/dev/null)+abort'
+    " fzf --query="$1" --preview "zsh -c '
+      source $tmp_defs 2>/dev/null
+      cmd={1}
+      kind={2}
+      case \"\$kind\" in
+        function|alias)
+          whence -vaf \"\$cmd\" | bat -l sh --color=always -p
+          ;;
+        builtin)
+          man zshbuiltins 2>/dev/null | col -bx | awk -v c=\"\$cmd\" \"\\\$1 == c {found=1} found {print; if (++n > 120) exit}\" | bat -l man --color=always -p
+          ;;
+        command)
+          if man \"\$cmd\" >/dev/null 2>&1; then
+            MANWIDTH=\$FZF_PREVIEW_COLUMNS man \"\$cmd\" | col -bx | bat -l man --color=always -p
+          else
+            whence -va \"\$cmd\"
+            echo \"---\"
+            \"\$cmd\" --help 2>&1 | bat -l help --color=always -p
+          fi
+          ;;
+        *)
+          whence -va \"\$cmd\"
+          ;;
+      esac
+    '" < "$tmp_list"
+  )
+
+  rm -f "$tmp_defs" "$tmp_list"
+
+  if [[ -n "$selected" ]]; then
+    local cmd_name="${selected%%: *}"
+    if zle; then
+      LBUFFER+="${cmd_name} "
+    else
+      print -z -- "${cmd_name} "
+    fi
+  fi
+}
+
+fcmd-widget() {
+  fcmd
+  zle reset-prompt
+}
+
+zle -N fcmd-widget
+bindkey -M viins '^g' fcmd-widget
+bindkey -M vicmd '^g' fcmd-widget
+
 # disable sort when completing `git checkout`
 zstyle ':completion:*:git-checkout:*' sort false
 # set descriptions format to enable group support

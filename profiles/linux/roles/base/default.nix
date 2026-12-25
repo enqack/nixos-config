@@ -6,12 +6,14 @@
     ../../../../modules/linux/base/config-fetch
     ../../../../modules/linux/base/env
     ../../../../modules/linux/base/networking
-    ../../../../modules/linux/base/nix
+    ../../../../modules/shared/base/nix
     ../../../../modules/linux/base/users
     ../../../../modules/linux/filesystem/lvm
     ../../../../modules/linux/security/polkit
+    ../../../../modules/linux/services/accounts
     ../../../../modules/linux/services/acpi
     ../../../../modules/linux/services/below
+    ../../../../modules/linux/services/fprintd
     ../../../../modules/linux/services/logind
     ../../../../modules/linux/services/nix-index
     ../../../../modules/linux/services/nixos-updates
@@ -43,6 +45,7 @@
   modules.base.users.enable = true;
   modules.filesystem.lvm.enable = true;
   modules.security.polkit.enable = true;
+  modules.services.accounts-daemon.enable = true;
   modules.services.acpi.enable = true;
   modules.services.below.enable = true;
   modules.services.logind.enable = true;
@@ -78,6 +81,8 @@
     };
   };
 
+  services.gvfs.enable = true;
+
   environment.shells = with pkgs; [ nushell ];
 
   # List packages installed in base profile.
@@ -88,6 +93,8 @@
     atop
     bash
     bat
+    bc
+    bcal
     btrfs-progs
     cachix
     chafa
@@ -96,7 +103,7 @@
     cpio
     cryptsetup
     curl
-    #devenv
+    # devenv
     diceware
     dig
     direnv
@@ -113,10 +120,11 @@
     exif
     eza
     fastfetch
+    fend
     ffmpeg-full
     fd
     ftop
-    fuse2
+    # fuse2
     fzf
     fzf-git-sh
     gdu
@@ -154,6 +162,7 @@
     nmon
     noto-fonts
     noto-fonts-color-emoji
+    numbat
     nushell
     openjdk
     parted

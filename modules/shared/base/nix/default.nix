@@ -1,25 +1,27 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, pkgs, ... }:
 let
   cfg = config.modules.base.nix;
 in
 {
   options.modules.base.nix = {
-    enable = lib.mkEnableOption "darwin base nix configuration";
+    enable = lib.mkEnableOption "base nix configuration";
   };
 
   config = lib.mkIf cfg.enable {
     nix = {
-      enable = false;
-      package = pkgs.nixVersions.stable;
+      enable = cfg.enable;
+      optimise.automatic = cfg.enable;
       settings = {
         experimental-features = [
-          "nix-command"
+          "nix-command"    
           "flakes"
+          "provenance"
+        ];
+        system-features = [
+          "benchmark"
+          "big-parallel"
+          "kvm" 
+          "nixos-test"
         ];
         max-jobs = "auto";
         sandbox = true;
@@ -27,14 +29,15 @@ in
         keep-derivations = true;
         substituters = [
           "https://nix-community.cachix.org"
-          "https://cuda-maintainers.cachix.org"
+          "https://cache.nixos-cuda.org"
         ];
         trusted-public-keys = [
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-          "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
+          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         ];
-        trusted-users = [ "@admin" ];
+        trusted-users = [ "@wheel" ];
       };
     };
+    programs.nix-ld.enable = true;
   };
 }

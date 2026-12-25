@@ -39,13 +39,14 @@ in
     };
   };
 
+  services.udisks2.enable = true;
+
   # List packages installed in desktop profile.
   environment.systemPackages = with pkgs; [
     alacritty
     alsa-utils
     ansi2html
     bluez
-    calcure
     calcurse
     caligula
     cmatrix
@@ -57,6 +58,7 @@ in
     gscreenshot
     kitty
     krita
+    libreoffice-qt6
     libsixel
     libxkbcommon
     liquidctl
@@ -79,8 +81,8 @@ in
     wezterm
     wl-clipboard
     wofi
-    xorg.setxkbmap
-    xorg.xcursorthemes
+    setxkbmap
+    xcursor-themes
     xwayland
   ];
 

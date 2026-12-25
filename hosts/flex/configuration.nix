@@ -24,7 +24,7 @@
     services.xserver.videoDrivers = [ "intel" ];
 
     nix.settings = {
-      max-jobs = 1;
+      max-jobs = lib.mkDefault 1;
       cores = 1;
     };
 
@@ -38,7 +38,7 @@
     environment.systemPackages = with pkgs; [
       eslint
       obs-studio
-      wineWowPackages.stable # support both 32-bit and 64-bit applications
+      wineWow64Packages.stable
     ];
   };
 }

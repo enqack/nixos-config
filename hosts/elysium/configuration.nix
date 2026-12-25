@@ -17,7 +17,7 @@
 
     ../../profiles/shared/software/python
     ../../profiles/shared/software/steam
-    ../../profiles/linux/software/dms-greeter
+    ../../profiles/linux/software/dux-greeter
 
     ../../modules/linux/hardware/spacemouse
   ];
@@ -94,7 +94,7 @@
       inputs.spnav-mouse.packages.${config.nixpkgs.system}.spnav-mouse
       obs-studio
       streamdeck-ui
-      wineWowPackages.stable # support both 32-bit and 64-bit applications
+      wineWow64Packages.stable
     ];
   };
 }

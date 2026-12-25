@@ -43,14 +43,18 @@ in
 
           terminal_output gfxterm
         '';
+        extraEntries = lib.mkIf cfg.efiSupport ''
+          menuentry "UEFI Firmware Settings" {
+            fwsetup
+          }
+        '';
       };
       efi.canTouchEfiVariables = cfg.efiSupport;
       efi.efiSysMountPoint = "/boot/efi";
     };
 
-    #boot.kernelPackages = pkgs.linuxPackages_default;
+    boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
     
-    boot.initrd.systemd.enable = true;
     boot.initrd.systemd.initrdBin = [
       pkgs.busybox
     ];
