@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   pkgs,
   inputs,
@@ -58,7 +59,7 @@
         netdevConfig = {
           Kind = "bridge";
           Name = "br0";
-          MACAddress = "a0:ad:9f:89:1c:8f";
+          #MACAddress = "a0:ad:9f:89:1c:8f";
         };
         bridgeConfig.STP = false;
       };
@@ -79,6 +80,12 @@
       };
     };
 
+    boot.kernelParams = [
+      "nvidia_drm.modeset=1"
+      "video=HDMI-A-2:preferred"
+      "video=DP-3:connected"
+    ];
+  
     modules.hardware.spacemouse.enable = true;
     modules.system.boot.grubGfxMode = "3440x1440,2560x1440,1920x1080,auto";
 
@@ -92,13 +99,33 @@
     # };
 
     virtualisation.containers.enable = true;
+    
+    boot.kernelPackages = pkgs.linuxPackages;
 
+    hardware.mediatek-mt7927 = {
+      enable = false;
+      enableWifi = true;
+      enableBluetooth = true;
+      disableAspm = true;
+    };
+  
     services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
       open = true;
-      package = config.boot.kernelPackages.nvidiaPackages.production;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+      #   version = "615.78.08";
+      #   sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
+      #   openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
+      #   settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
+      #   persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
+      # };
+      nvidiaSettings = true;
+      modesetting.enable = true;
+      powerManagement.enable = true;
     };
-    services.xserver.displayManager.sessionPackages = [ pkgs.mangowc ];
+
+    services.displayManager.sessionPackages = [ pkgs.niri pkgs.mangowc ];
     services.displayManager.defaultSession = "niri";
 
     services.udev.extraRules = ''
@@ -124,7 +151,7 @@
       inputs.spnav-mouse.packages.${config.nixpkgs.system}.spnav-mouse
       eslint
       obs-studio
-      wineWow64Packages.stable
+      wineWow64Packages.full
     ];
   };
 }

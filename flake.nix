@@ -36,6 +36,9 @@
     nox.url = "github:madsbv/nix-options-search";
     nox.inputs.nixpkgs.follows = "nixpkgs";
 
+    mt7927.url = "github:cmspam/mt7927-nixos";
+    mt7927.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    
     spnav-mouse.url = "github:enqack/spnav-mouse";
     spnav-mouse.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -62,7 +65,7 @@
       isDarwin = sys: lib.hasSuffix "-darwin" sys;
 
       # Load the nix file with host definitions
-      hosts = import ./hosts.nix;
+      hosts = import ./hosts.nix { inherit inputs; };
 
       # Validation function to ensure each host has the correct fields
       isValidHost =
@@ -106,6 +109,7 @@
           extraModules = [
             dux-shell.nixosModules.dank-material-shell
             dux-greeter.nixosModules.default
+            inputs.mt7927.nixosModules.default
           ];
           critical = true;
         }
@@ -124,6 +128,7 @@
           extraModules = [
             dux-shell.nixosModules.dank-material-shell
             dux-greeter.nixosModules.default
+            inputs.mt7927.nixosModules.default
           ];
           critical = true;
         }

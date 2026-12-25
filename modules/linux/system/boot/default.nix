@@ -86,6 +86,7 @@ in
       # https://sysctl-explorer.net/net/ipv4/accept_redirects/
       "net.ipv4.conf.default.accept_redirects" = "0";
       # https://sysctl-explorer.net/net/ipv4/accept_source_route/
+
       "net.ipv4.conf.default.accept_source_route" = "0";
       # https://sysctl-explorer.net/net/ipv4/log_martians/
       "net.ipv4.conf.default.log_martians" = "1";
